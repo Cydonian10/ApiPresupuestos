@@ -1,0 +1,25 @@
+# Compilación y paquetes de .NET
+**/bin/
+**/obj/
+**/TestResults/
+*.nupkg
+*.snupkg
+
+# Configuración local de IDE y editor
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Archivos locales y secretos
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
