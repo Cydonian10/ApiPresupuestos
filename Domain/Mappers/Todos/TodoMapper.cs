@@ -11,7 +11,7 @@ public static class TodoMapper
         {
             Title = dto.Title,
             Description = dto.Description,
-            DueDate = dto.DueDate
+            DueDate = dto.DueDate.ToUniversalTime()
         };
     }
 
@@ -32,7 +32,7 @@ public static class TodoMapper
     {
         todo.Title = dto.Title;
         todo.Description = dto.Description;
-        todo.DueDate = dto.DueDate;
+        todo.DueDate = dto.DueDate.ToUniversalTime();
         todo.Status = dto.Status;
     }
 }
