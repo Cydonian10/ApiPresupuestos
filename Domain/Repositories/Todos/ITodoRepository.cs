@@ -1,0 +1,12 @@
+using ApiPresupuestos.Domain.Entities;
+
+namespace ApiPresupuestos.Domain.Repositories.Todos;
+
+public interface ITodoRepository
+{
+    Task<IReadOnlyList<Todo>> GetAllAsync(CancellationToken cancellationToken = default);
+    Task<Todo?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default);
+    Task CreateAsync(Todo todo, CancellationToken cancellationToken = default);
+    Task UpdateAsync(Todo todo, CancellationToken cancellationToken = default);
+    Task DeleteAsync(Todo todo, CancellationToken cancellationToken = default);
+}

@@ -1,0 +1,38 @@
+using ApiPresupuestos.Domain.Dtos.Todos;
+using ApiPresupuestos.Domain.Entities;
+
+namespace ApiPresupuestos.Domain.Mappers.Todos;
+
+public static class TodoMapper
+{
+    public static Todo ToEntity(CreateTodoDto dto)
+    {
+        return new Todo
+        {
+            Title = dto.Title,
+            Description = dto.Description,
+            DueDate = dto.DueDate
+        };
+    }
+
+    public static TodosDto ToDto(Todo todo)
+    {
+        return new TodosDto
+        {
+            Id = todo.Id,
+            Title = todo.Title,
+            Description = todo.Description,
+            DueDate = todo.DueDate,
+            Status = todo.Status,
+            Completed = todo.Completed
+        };
+    }
+
+    public static void UpdateEntity(Todo todo, UpdateTodoDto dto)
+    {
+        todo.Title = dto.Title;
+        todo.Description = dto.Description;
+        todo.DueDate = dto.DueDate;
+        todo.Status = dto.Status;
+    }
+}
