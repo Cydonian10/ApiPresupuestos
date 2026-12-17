@@ -1,4 +1,5 @@
 using ApiPresupuestos.Application.Dtos.Todos;
+using ApiPresupuestos.Presentations.Dtos.Todos;
 using ApiPresupuestos.Application.Common.Mediator;
 using ApiPresupuestos.Application.UseCases.Todos.Commands.CreateTodo;
 using ApiPresupuestos.Application.UseCases.Todos.Commands.UpdateTodo;
@@ -35,7 +36,7 @@ public class TodosController(
         var validation = await createValidator.ValidateAsync(dto, cancellationToken);
         if (!validation.IsValid) return ValidationError(validation);
 
-        var todo = await mediator.SendAsync(new CreateTodoCommand(dto), cancellationToken);
+        var todo = await mediator.SendAsync(new CreateTodoCommand(dto.Title, dto.Description, dto.DueDate), cancellationToken);
         return CreatedAtAction(nameof(GetById), new { id = todo.Id }, todo);
     }
 
@@ -45,7 +46,7 @@ public class TodosController(
         var validation = await updateValidator.ValidateAsync(dto, cancellationToken);
         if (!validation.IsValid) return ValidationError(validation);
 
-        var todo = await mediator.SendAsync(new UpdateTodoCommand(id, dto), cancellationToken);
+        var todo = await mediator.SendAsync(new UpdateTodoCommand(id, dto.Title, dto.Description, dto.DueDate, dto.Status), cancellationToken);
         return todo is null ? NotFound() : Ok(todo);
     }
 

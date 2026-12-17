@@ -1,6 +1,6 @@
 using ApiPresupuestos.Domain.Enums;
 
-namespace ApiPresupuestos.Application.Dtos.Todos;
+namespace ApiPresupuestos.Presentations.Dtos.Todos;
 
 public class UpdateTodoDto
 {

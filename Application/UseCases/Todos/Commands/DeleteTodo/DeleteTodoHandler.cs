@@ -1,5 +1,5 @@
 using ApiPresupuestos.Application.Common.Mediator;
-using ApiPresupuestos.Domain.Repositories.Todos;
+using ApiPresupuestos.Application.Repositories.Todos;
 
 namespace ApiPresupuestos.Application.UseCases.Todos.Commands.DeleteTodo;
 

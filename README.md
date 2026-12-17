@@ -6,10 +6,10 @@ API de ASP.NET Core 10 con Entity Framework Core y PostgreSQL 16.
 
 Las capas comparten un proyecto. Las carpetas y los espacios de nombres indican dónde va cada responsabilidad.
 
-- **Domain** contiene la entidad `Todo`, el estado `TodoStatus` y el contrato `ITodoRepository`. Por ejemplo, la entidad calcula `Completed` a partir de su estado.
-- **Application** contiene los casos de uso, el mediador, los DTO y el mapper que convierte entre entidades y DTO. Una consulta (*query*) lee datos y un comando (*command*) solicita un cambio.
-- **Infrastructure** implementa el repositorio con EF Core y PostgreSQL.
-- **Presentations** valida las entradas y convierte los resultados de la aplicación en respuestas HTTP.
+- **Domain** contiene las entidades `Todo` y `Producto`, el estado `TodoStatus`.
+- **Application** contiene el mediador, los comandos y consultas con sus handlers, los DTO de resultado, los mappers y las interfaces de repositorio. Cada comando declara los datos que necesita para solicitar un cambio.
+- **Infrastructure** implementa los repositorios con EF Core y PostgreSQL.
+- **Presentations** contiene los controladores, los DTO de entrada HTTP y sus validadores. El controlador valida la solicitud, construye el comando y devuelve el resultado como respuesta HTTP.
 
 ### Sigue una consulta paso a paso
 
@@ -33,7 +33,7 @@ Para practicar, puedes implementar una consulta que cuente las tareas. Este ejem
 
 ```csharp
 using ApiPresupuestos.Application.Common.Mediator;
-using ApiPresupuestos.Domain.Repositories.Todos;
+using ApiPresupuestos.Application.Repositories.Todos;
 
 namespace ApiPresupuestos.Application.UseCases.Todos.Queries.CountTodos;
 

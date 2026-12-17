@@ -8,9 +8,10 @@ using ApiPresupuestos.Application.Dtos.Todos;
 using ApiPresupuestos.Application.UseCases.Todos.Queries.ListTodos;
 using ApiPresupuestos.Domain.Entities;
 using ApiPresupuestos.Domain.Enums;
-using ApiPresupuestos.Domain.Repositories.Todos;
+using ApiPresupuestos.Application.Repositories.Todos;
 using ApiPresupuestos.Presentations;
 using ApiPresupuestos.Presentations.Controllers;
+using ApiPresupuestos.Presentations.Dtos.Todos;
 using Microsoft.AspNetCore.Mvc;
 
 var builder = WebApplication.CreateBuilder(args);

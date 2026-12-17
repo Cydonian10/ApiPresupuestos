@@ -1,5 +1,5 @@
 using ApiPresupuestos.Domain.Entities;
-using ApiPresupuestos.Domain.Repositories.Todos;
+using ApiPresupuestos.Application.Repositories.Todos;
 using ApiPresupuestos.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 

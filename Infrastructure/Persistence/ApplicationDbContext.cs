@@ -9,6 +9,8 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     /// <summary>Tareas registradas.</summary>
     public DbSet<Todo> Todos => Set<Todo>();
 
+    public DbSet<Producto> Productos => Set<Producto>();
+
     /// <inheritdoc />
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

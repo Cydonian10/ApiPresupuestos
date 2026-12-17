@@ -1,4 +1,4 @@
-using ApiPresupuestos.Application.Dtos.Todos;
+using ApiPresupuestos.Presentations.Dtos.Todos;
 using FluentValidation;
 
 namespace ApiPresupuestos.Presentations.Validations.Todos;

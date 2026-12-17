@@ -1,6 +1,6 @@
 using ApiPresupuestos.Domain.Entities;
 
-namespace ApiPresupuestos.Domain.Repositories.Todos;
+namespace ApiPresupuestos.Application.Repositories.Todos;
 
 public interface ITodoRepository
 {

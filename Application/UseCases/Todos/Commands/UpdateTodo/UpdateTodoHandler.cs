@@ -1,7 +1,7 @@
 using ApiPresupuestos.Application.Common.Mediator;
 using ApiPresupuestos.Application.Dtos.Todos;
 using ApiPresupuestos.Application.Mappers.Todos;
-using ApiPresupuestos.Domain.Repositories.Todos;
+using ApiPresupuestos.Application.Repositories.Todos;
 
 namespace ApiPresupuestos.Application.UseCases.Todos.Commands.UpdateTodo;
 
@@ -16,7 +16,7 @@ public sealed class UpdateTodoHandler(ITodoRepository repository)
             return null;
         }
 
-        TodoMapper.UpdateEntity(todo, request.Dto);
+        TodoMapper.UpdateEntity(todo, request);
         await repository.UpdateAsync(todo, cancellationToken);
         return TodoMapper.ToDto(todo);
     }
