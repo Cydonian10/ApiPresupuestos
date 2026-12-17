@@ -1,5 +1,10 @@
-using ApiPresupuestos.Domain.Dtos.Todos;
-using ApiPresupuestos.Domain.UseCases.Todos;
+using ApiPresupuestos.Application.Dtos.Todos;
+using ApiPresupuestos.Application.Common.Mediator;
+using ApiPresupuestos.Application.UseCases.Todos.Commands.CreateTodo;
+using ApiPresupuestos.Application.UseCases.Todos.Commands.UpdateTodo;
+using ApiPresupuestos.Application.UseCases.Todos.Commands.DeleteTodo;
+using ApiPresupuestos.Application.UseCases.Todos.Queries.GetTodo;
+using ApiPresupuestos.Application.UseCases.Todos.Queries.ListTodos;
 using FluentValidation;
 using FluentValidation.Results;
 using Microsoft.AspNetCore.Mvc;
@@ -9,22 +14,18 @@ namespace ApiPresupuestos.Presentations.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 public class TodosController(
-    ListTodosUseCase listTodos,
-    GetTodoUseCase getTodo,
-    CreateTodoUseCase createTodo,
-    UpdateTodoUseCase updateTodo,
-    DeleteTodoUseCase deleteTodo,
+    IMediator mediator,
     IValidator<CreateTodoDto> createValidator,
     IValidator<UpdateTodoDto> updateValidator) : ControllerBase
 {
     [HttpGet]
     public async Task<ActionResult<IReadOnlyList<TodosDto>>> GetAll(CancellationToken cancellationToken) =>
-        Ok(await listTodos.ExecuteAsync(cancellationToken));
+        Ok(await mediator.SendAsync(new ListTodosQuery(), cancellationToken));
 
     [HttpGet("{id:guid}")]
     public async Task<ActionResult<TodosDto>> GetById(Guid id, CancellationToken cancellationToken)
     {
-        var todo = await getTodo.ExecuteAsync(id, cancellationToken);
+        var todo = await mediator.SendAsync(new GetTodoQuery(id), cancellationToken);
         return todo is null ? NotFound() : Ok(todo);
     }
 
@@ -34,7 +35,7 @@ public class TodosController(
         var validation = await createValidator.ValidateAsync(dto, cancellationToken);
         if (!validation.IsValid) return ValidationError(validation);
 
-        var todo = await createTodo.ExecuteAsync(dto, cancellationToken);
+        var todo = await mediator.SendAsync(new CreateTodoCommand(dto), cancellationToken);
         return CreatedAtAction(nameof(GetById), new { id = todo.Id }, todo);
     }
 
@@ -44,13 +45,13 @@ public class TodosController(
         var validation = await updateValidator.ValidateAsync(dto, cancellationToken);
         if (!validation.IsValid) return ValidationError(validation);
 
-        var todo = await updateTodo.ExecuteAsync(id, dto, cancellationToken);
+        var todo = await mediator.SendAsync(new UpdateTodoCommand(id, dto), cancellationToken);
         return todo is null ? NotFound() : Ok(todo);
     }
 
     [HttpDelete("{id:guid}")]
     public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken) =>
-        await deleteTodo.ExecuteAsync(id, cancellationToken) ? NoContent() : NotFound();
+        await mediator.SendAsync(new DeleteTodoCommand(id), cancellationToken) ? NoContent() : NotFound();
 
     private ActionResult ValidationError(ValidationResult validation)
     {

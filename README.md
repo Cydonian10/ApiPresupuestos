@@ -2,6 +2,70 @@
 
 API de ASP.NET Core 10 con Entity Framework Core y PostgreSQL 16.
 
+## Cómo funciona la API
+
+Las capas comparten un proyecto. Las carpetas y los espacios de nombres indican dónde va cada responsabilidad.
+
+- **Domain** contiene la entidad `Todo`, el estado `TodoStatus` y el contrato `ITodoRepository`. Por ejemplo, la entidad calcula `Completed` a partir de su estado.
+- **Application** contiene los casos de uso, el mediador, los DTO y el mapper que convierte entre entidades y DTO. Una consulta (*query*) lee datos y un comando (*command*) solicita un cambio.
+- **Infrastructure** implementa el repositorio con EF Core y PostgreSQL.
+- **Presentations** valida las entradas y convierte los resultados de la aplicación en respuestas HTTP.
+
+### Sigue una consulta paso a paso
+
+Al recibir `GET /api/Todos/{id}`, el controlador ejecuta esta línea.
+
+```csharp
+var todo = await mediator.SendAsync(new GetTodoQuery(id), cancellationToken);
+```
+
+1. `GetTodoQuery` guarda el identificador. Al implementar `IRequest<TodosDto?>` indica que el resultado puede ser una tarea o `null`.
+2. `Mediator` busca en el contenedor de .NET el adaptador registrado con la clave `typeof(GetTodoQuery)`. La clave permite distinguir solicitudes aunque devuelvan el mismo tipo.
+3. .NET inyecta `GetTodoHandler` en el adaptador y `ITodoRepository` en el handler. El adaptador llama a `HandleAsync` con la consulta concreta y el token de cancelación.
+4. El handler consulta el repositorio y convierte la entidad en un DTO. El controlador responde con 200 si la encontró o 404 si recibió `null`.
+
+### Agregar un caso de uso
+
+Para practicar, puedes implementar una consulta que cuente las tareas. Este ejemplo cuenta en memoria para reutilizar el repositorio actual. Para tablas grandes conviene contar directamente en la base de datos.
+
+1. Crea la carpeta `Application/UseCases/Todos/Queries/CountTodos`.
+2. Define la solicitud y su handler en dos archivos con el mismo espacio de nombres. Aquí se muestran juntos.
+
+```csharp
+using ApiPresupuestos.Application.Common.Mediator;
+using ApiPresupuestos.Domain.Repositories.Todos;
+
+namespace ApiPresupuestos.Application.UseCases.Todos.Queries.CountTodos;
+
+public sealed record CountTodosQuery() : IRequest<int>;
+
+public sealed class CountTodosHandler(ITodoRepository repository)
+    : IRequestHandler<CountTodosQuery, int>
+{
+    public async Task<int> HandleAsync(CountTodosQuery request, CancellationToken cancellationToken)
+    {
+        var todos = await repository.GetAllAsync(cancellationToken);
+        return todos.Count;
+    }
+}
+```
+
+3. Importa el espacio de nombres en el controlador y llama a `await mediator.SendAsync(new CountTodosQuery(), cancellationToken)` desde una acción.
+4. Reinicia la API. `AddApplication()` inspecciona los tipos del proyecto al arrancar y exige un único handler por solicitud concreta. El registro es automático para los handlers. Los repositorios y validadores se registran explícitamente en sus respectivas capas.
+
+El tiempo de vida `Scoped` permite que los handlers de una misma petición HTTP compartan el repositorio y el contexto de EF Core. El mediador obtiene los servicios dentro de esa petición.
+
+### Comprobar el flujo
+
+Ejecuta desde la carpeta de la API con el SDK de .NET 10.
+
+```bash
+dotnet build
+dotnet run --file Tests/Todos.cs
+```
+
+La prueba llama directamente al controlador con un repositorio en memoria. Comprueba las cinco operaciones, los datos inválidos, los identificadores inexistentes y la cancelación. Para probar HTTP con PostgreSQL, inicia la API y ejecuta en orden las solicitudes de `ApiPresupuestos.http` con REST Client de VS Code. La última elimina la tarea de ejemplo.
+
 ## Requisitos
 
 - SDK de .NET 10.

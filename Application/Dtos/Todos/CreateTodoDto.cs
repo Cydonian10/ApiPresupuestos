@@ -1,4 +1,4 @@
-namespace ApiPresupuestos.Domain.Dtos.Todos;
+namespace ApiPresupuestos.Application.Dtos.Todos;
 
 public class CreateTodoDto
 {

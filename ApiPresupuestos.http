@@ -1,6 +1,31 @@
-@ApiPresupuestos_HostAddress = http://localhost:5178
+@api = http://localhost:5178/api/Todos
 
-GET {{ApiPresupuestos_HostAddress}}/weatherforecast/
-Accept: application/json
+### Crear una tarea y guardar la respuesta para las siguientes solicitudes
+# @name crear
+POST {{api}}
+Content-Type: application/json
 
-###
+{
+  "title": "Revisar presupuesto",
+  "description": "Verificar los gastos del mes",
+  "dueDate": "2027-03-01T10:00:00-05:00"
+}
+
+### Listar
+GET {{api}}
+
+### Consultar
+GET {{api}}/{{crear.response.body.$.id}}
+
+### Marcar como completada
+PUT {{api}}/{{crear.response.body.$.id}}
+Content-Type: application/json
+
+{
+  "title": "Revisar presupuesto",
+  "dueDate": "2027-03-01T10:00:00-05:00",
+  "status": 3
+}
+
+### Eliminar la tarea creada
+DELETE {{api}}/{{crear.response.body.$.id}}

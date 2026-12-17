@@ -1,7 +1,7 @@
-using ApiPresupuestos.Domain.Dtos.Todos;
+using ApiPresupuestos.Application.Dtos.Todos;
 using ApiPresupuestos.Domain.Entities;
 
-namespace ApiPresupuestos.Domain.Mappers.Todos;
+namespace ApiPresupuestos.Application.Mappers.Todos;
 
 public static class TodoMapper
 {
